@@ -61,9 +61,9 @@ Plugins are written to `accelerators/`. The loader searches, in order:
 4. `accelerators/` in the current directory,
 5. the source-tree `accelerators/` directory.
 
-`HYPHEN_CUDA_ARCHITECTURES` and `HYPHEN_HIP_ARCHITECTURES` default to `native`.
-For a binary distributed to other machines, set an explicit architecture list
-instead of `native`.
+`HYPHEN_CUDA_ARCHITECTURES` defaults to `native`. `HYPHEN_HIP_ARCHITECTURES` is
+empty by default, so hipcc chooses; set an explicit list for a binary
+distributed to other machines.
 
 ## Verify before mining
 
