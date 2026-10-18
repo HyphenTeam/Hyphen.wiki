@@ -31,8 +31,13 @@ still validate every selected transaction against the state at the block height.
 | Replacement bump | 1 000 bps |
 
 A deployment can override these with the `with_*` builders. A node that wants a
-relay fee sets `with_minimum_fee(absolute, per_byte)`; the defaults are zero so a
-devnet can submit zero-fee transactions.
+relay fee sets `with_minimum_fee(absolute, per_byte)`; the reference node uses
+`MIN_RELAY_FEE = 10_000`, `MIN_RELAY_FEE_PER_BYTE = 100` and a 14-day entry TTL.
+The bare `Mempool::new` defaults are zero so a devnet can submit zero-fee
+transactions. `MempoolConfig::normalized` clamps inconsistent limits (per-item
+above aggregate, protocol sub-pool above pool, zero input/output caps) before a
+pool is constructed; `validate` reports the same drift when strict checking is
+wanted.
 
 ## Ordering
 
@@ -77,7 +82,10 @@ displace the worst payment, but they cannot consume the payment fee index.
   image, using the key-image index rather than scanning the pool.
 - `purge_confirmed_protocol(hashes)` drops protocol payloads included in a block.
 - `retain(predicate)` is the revalidation hook after a reorg or a parameter
-  change. Protocol payloads have a separate lifecycle.
+  change. Protocol payloads have a separate lifecycle and are not passed to the
+  payment predicate.
+- `retain_protocol(predicate)` applies the same revalidation to WES,
+  AetherCompute and WASM payloads.
 - `take` returns the removed payment; `remove` and `remove_protocol` discard it.
 
 ## `no_std` boundary
@@ -88,11 +96,19 @@ implementation for callers that want it. The transaction dependency currently
 uses `std`, so the pool is `no_std + alloc` at the crate boundary, not a claim
 that the whole node can link on a hosted-less target.
 
+The PoUW search and verification path in `hyphen-pow::vms` is also `no_std +
+alloc`: the prime table is evaluated at compile time and the error type is
+implemented manually. `hyphen-pow` keeps its difficulty module behind the `std`
+feature because it uses floating-point math, which the node needs and a
+consensus-light embedder does not.
+
 ## Invariants
 
 - Every payment in `entries` has exactly one `by_priority` entry.
 - Every input key image in a payment maps back to that payment's hash.
 - `total_bytes` is the sum of payment and protocol payload sizes.
+- `total_fees` is the sum of fees of every payment currently in the pool,
+  updated on insert, replacement, eviction, purge and clear.
 - Removing an entry removes its priority, bytes, and every key image whose map
   value still points at it.
 - A failed replacement, eviction plan, or protocol plan performs no mutation.
