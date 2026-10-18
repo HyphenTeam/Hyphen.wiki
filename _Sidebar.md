@@ -6,6 +6,7 @@
 ### Architecture
 
 - [Repository Boundaries](Architecture-Repository-Boundaries)
+- [Mempool Policy](Architecture-Mempool)
 
 ### Consensus
 

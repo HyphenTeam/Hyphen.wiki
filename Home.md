@@ -29,6 +29,8 @@ layer.
 - [Repository and Compatibility Boundaries](Architecture-Repository-Boundaries) — what
   belongs in the base-chain repository, what is a downstream application, and which
   compatibility promises are normative.
+- [Mempool Policy](Architecture-Mempool) — admission limits, fee/VRE ordering,
+  replacement, eviction, expiry, and the `no_std + alloc` boundary.
 
 ### Consensus
 
