@@ -1,102 +1,31 @@
-# Hyphen Wiki
+# Hyphen protocol and node documentation
 
-Hyphen is a privacy-focused research blockchain that replaces burned proof-of-work
-digests with verifiable mathematical work: single-use Cunningham prime chains, plus
-an optional neural-work research profile and a bounded scientific-compute settlement
-layer.
+Hyphen is a research blockchain for private payments. Its standard development network uses Cunningham prime chains as proof of work. A branch may claim each qualifying starting value once. Separate development networks support neural proof of work, contract execution, compute settlement and conditional offline payments. The consensus specification defines the rules for each network. [Consensus profiles](https://github.com/HyphenTeam/Hyphen/wiki/Consensus-Profiles)
 
-> **Status.** Research base chain. No mainnet has launched, no independent consensus
-> or cryptographic audit has been completed, and no balance described here carries
-> monetary value. Documents state what the code establishes today, not what a future
-> profile might establish.
+Hyphen has no live mainnet. Development-network balances have no monetary value. Independent review of the consensus protocol and cryptography is still pending. [Security review](https://github.com/HyphenTeam/Hyphen/wiki/Security-Asset-Review)
 
-## Start here
+## Protocol and operations
 
-| If you are… | Read first |
-|---|---|
-| Evaluating the design | [Whitepaper](Whitepaper) |
-| Reviewing consensus changes | [Devnet v2](Consensus-Devnet-V2), [Neural Work](Consensus-Neural-Work) |
-| Operating a node | [Deploy on Linux](Operations-Deploy-Linux), [Small Host](Operations-Small-Host) |
-| Building the miner | [Mining Acceleration](Operations-Mining-Acceleration) |
-| Assessing launch readiness | [Incentivized Testnet](Operations-Incentivized-Testnet) |
-| Auditing trust boundaries | [Cryptographic Activation Gates](Security-Cryptographic-Activation-Gates), [Peer Policy](Security-Peer-Policy) |
-| Reading the research record | [Four Core Innovations](Research-Four-Core-Innovations) |
+| Topic | Documentation |
+| --- | --- |
+| Protocol design | [Whitepaper](https://github.com/HyphenTeam/Hyphen/wiki/Whitepaper) · [Consensus profiles](https://github.com/HyphenTeam/Hyphen/wiki/Consensus-Profiles) · [Witness inventory and fork weight](https://github.com/HyphenTeam/Hyphen/wiki/Witness-Inventory-Measurements) |
+| Node deployment | [Linux installation](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Deploy-Linux) · [Peer configuration and recovery](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Peer-Network) · [Memory and storage requirements](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Small-Host) |
+| Verification | [Build and verification procedures](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Verification) · [Wallet and consensus security review](https://github.com/HyphenTeam/Hyphen/wiki/Security-Asset-Review) |
+| Payments and computation | [Offline payments](https://github.com/HyphenTeam/Hyphen/wiki/Offline-Payments) · [AetherCompute settlement](https://github.com/HyphenTeam/Hyphen/wiki/Research-Aether-Compute) |
+| Protocol research | [Research proposals](https://github.com/HyphenTeam/Hyphen/wiki/Research-Four-Core-Innovations) · [Cryptographic requirements for activation](https://github.com/HyphenTeam/Hyphen/wiki/Security-Cryptographic-Activation-Gates) |
 
-## Document map
+## Project guides
 
-### Architecture
+| Project | Coverage |
+| --- | --- |
+| [HyphenMiner](https://github.com/HyphenTeam/HyphenMiner/wiki) | Miner identity, reward addresses, CPU mining and GPU acceleration |
+| [HyphenPool](https://github.com/HyphenTeam/HyphenPool/wiki) | Settlement modes, payout accounting and recovery after a chain reorganization |
+| [HyphenWallet](https://github.com/HyphenTeam/HyphenWallet/wiki) | Wallet recovery, payment confirmation, offline receipts and the payout agent |
 
-- [Repository and Compatibility Boundaries](Architecture-Repository-Boundaries) — what
-  belongs in the base-chain repository, what is a downstream application, and which
-  compatibility promises are normative.
-- [Mempool Policy](Architecture-Mempool) — admission limits, fee/VRE ordering,
-  replacement, eviction, expiry, and the `no_std + alloc` boundary.
+## 中文导览
 
-### Consensus
+Hyphen 是面向隐私支付的研究型区块链。标准开发网采用坎宁安素数链作为工作量证明，每个符合条件的起点在同一分支上只能认领一次。神经工作量证明、合约执行、计算任务结算和有条件离线支付各有对应的开发网。主网尚未上线，开发网余额不具备货币价值。协议与密码学实现仍有待独立审计。
 
-- [Devnet v2](Consensus-Devnet-V2) — active development profile.
-- [Neural Work](Consensus-Neural-Work) — separate research chain identity; it is not an
-  in-place upgrade of the Cunningham-witness rule.
-- [Devnet v1](Consensus-Devnet-V1) — withdrawn profile retained as historical evidence.
-
-### Operations
-
-- [Deploying a Hyphen node on Linux](Operations-Deploy-Linux) — `systemd` runbook for a
-  single full node and a private multi-node network.
-- [Running on a small host](Operations-Small-Host) — measured memory and storage on
-  4 vCPU / 2 GiB, the storage cache ceiling, witness-set growth, and what must change
-  before mainnet.
-- [Mining Acceleration](Operations-Mining-Acceleration) — optional CUDA/HIP sieve, ABI,
-  verification, and the portable CPU fallback.
-- [Incentivized Testnet Readiness](Operations-Incentivized-Testnet) — open gates that
-  must close before a public incentivized network is defensible.
-
-### Research
-
-- [Four Core Innovations](Research-Four-Core-Innovations) — proofs, prior work and the
-  implementation charter.
-- [AetherCompute](Research-Aether-Compute) — fail-closed settlement lifecycle for
-  scientific work.
-- [Useful-Work Augmented PoW](Research-Useful-Work-Augmented-PoW) — the boundary between
-  PoUW eligibility and external compute settlement.
-- [Neural-Cryptography Challenge](Research-Neural-Cryptography) — Alice/Bob challenge and
-  its relationship to, but separation from, block eligibility.
-- [Non-Custodial Pool Protocol](Research-Non-Custodial-Pool) — delegated authority
-  reduction without a trustless-pool claim.
-- [Private Visible-Domain Fair Ordering](Research-Private-Visible-Fair-Ordering) — H-FOC'
-  research specification, explicitly not a MEV-free claim.
-- [H-WES](Research-H-WES-Theorem-and-Object-Model) — expirable authenticated objects and
-  recovery lower bounds.
-- [H-SAC](Research-H-SAC-Leakage-Lower-Bound) — minimum leakage for compliance tasks.
-
-### Security
-
-- [Cryptographic Activation Gates](Security-Cryptographic-Activation-Gates) — mandatory
-  preconditions for seed unbiasability and circuit audits.
-- [Peer Policy](Security-Peer-Policy) — what earns a P2P ban and what must never be a
-  consensus judgement.
-
-## Source and verification
-
-The code, tests and normative configuration live in
-[HyphenTeam/Hyphen](https://github.com/HyphenTeam/Hyphen). Every performance or security
-statement in this wiki should be traceable to a test, a vector, or a named open gate. If a
-page cannot be traced that way, treat it as a research note, not an operational promise.
-
----
-
-## 中文摘要
-
-Hyphen 是一条以隐私与可验证数学工作为核心的研究型区块链。当前没有主网上线，也没有完成
-独立共识或密码学审计；本 Wiki 中的所有余额、性能与安全表述都不构成价值承诺。
-
-建议阅读顺序：
-
-1. [白皮书](Whitepaper)
-2. [Devnet v2](Consensus-Devnet-V2) 与 [神经工作量证明](Consensus-Neural-Work)
-3. [Linux 节点部署](Operations-Deploy-Linux)
-4. [小配置主机运行](Operations-Small-Host)
-5. [密码学激活门槛](Security-Cryptographic-Activation-Gates) 与
-   [对等节点策略](Security-Peer-Policy)
-
-代码与测试是唯一事实来源；文档中的每个结论都应能追溯到测试、向量或明确列出的未关闭门槛。
+- **协议与共识**　[白皮书](https://github.com/HyphenTeam/Hyphen/wiki/Whitepaper)介绍协议设计，[共识规范](https://github.com/HyphenTeam/Hyphen/wiki/Consensus-Profiles)列出各网络的验证规则，[见证库存与分叉权重](https://github.com/HyphenTeam/Hyphen/wiki/Witness-Inventory-Measurements)说明已有见证如何影响分支权重。
+- **节点运维**　[节点互联与恢复](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Peer-Network-CN)说明如何连接节点并核对同步状态。[构建与验证](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Verification)给出跨项目验证步骤。
+- **项目操作指南**　[矿工](https://github.com/HyphenTeam/HyphenMiner/wiki)、[矿池](https://github.com/HyphenTeam/HyphenPool/wiki)和[钱包](https://github.com/HyphenTeam/HyphenWallet/wiki)的文档分别介绍挖矿配置、收益结算和钱包恢复。

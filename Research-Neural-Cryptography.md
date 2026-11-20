@@ -4,7 +4,7 @@ Status: research. `crates/hyphen-neural` and `contracts/alice-neural` are
 executable, tested and deployable on any chain in this repository that runs the
 `hyphen-vm` contract ABI. The challenge is **not** the block proof-of-work: block
 eligibility remains the PoUW v3 Cunningham-witness rule described in the
-[whitepaper](Whitepaper). Nothing here changes chain weight, issuance or
+[whitepaper](https://github.com/HyphenTeam/Hyphen/wiki/Whitepaper). Nothing here changes chain weight, issuance or
 fork choice.
 
 ## The mechanism in one paragraph
@@ -35,8 +35,9 @@ free to produce.
 
 `crates/hyphen-neural/src/work.rs` supplies the one-way variant that a block may
 use. The seed fixes the *network*, a published threshold fixes the difficulty,
-and a solution is any `x` with `score(A(x)) < threshold`. Nothing derives such an
-`x`; the only way to obtain one is to run forward passes. The task commits to the
+and a solution is any `x` with `score(A(x)) < threshold`. The reference miner
+tests candidates with forward passes. A lower bound on the cost for other
+solvers remains open. The task commits to the
 exact descriptor through `program_hash`, so the threshold cannot be relaxed after
 publication. `hyphen_compute::NeuralWorkVerifier` is the node's default
 settlement verifier for this reason, and the inverse circuit is not eligible.
@@ -210,9 +211,9 @@ bodies and the `hyphen-vm` ledger, exactly like any other application contract.
 
 ## Related reading
 
-- [Useful-work augmented PoW](Research-Useful-Work-Augmented-PoW) — why external tasks
+- [Useful-work augmented PoW](https://github.com/HyphenTeam/Hyphen/wiki/Research-Useful-Work-Augmented-PoW) — why external tasks
   do not replace the block work rule.
-- [AetherCompute](Research-Aether-Compute) — the fail-closed settlement layer for
+- [AetherCompute](https://github.com/HyphenTeam/Hyphen/wiki/Research-Aether-Compute) — the fail-closed settlement layer for
   user-funded work.
 
 ---

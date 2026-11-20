@@ -2,8 +2,7 @@
 
 This is the operator runbook for a single full node under `systemd`. It covers
 the "local devnet" and "private multi-node" stages of
-[incentivized-testnet.md](Operations-Incentivized-Testnet); the entry blockers listed
-there are still open, so nothing in this guide makes a balance worth money.
+[Incentivized testnet readiness](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Incentivized-Testnet). The requirements for a public testnet remain open. Balances on these development networks have no monetary value.
 
 Every `hyphen-node` command below was executed against a binary built from this
 tree on Linux (Ubuntu 24.04, Rust 1.97.1). The unit file passes
@@ -304,7 +303,7 @@ sudo /opt/hyphen/bin/hyphen-node --network devnet \
   --export-history /var/backups/hyphen.chain
 sudo systemctl start hyphen-node
 
-# verify without touching any database
+# verify every historical transition in a temporary database
 sudo /opt/hyphen/bin/hyphen-node --network devnet --verify-history /var/backups/hyphen.chain
 
 # or rebuild a fresh data directory from it
@@ -313,15 +312,14 @@ sudo /opt/hyphen/bin/hyphen-node --network devnet \
   --replay-history /var/backups/hyphen.chain
 ```
 
-`--verify-history` and `--replay-history` reject archives above 512 MiB; past
-that size move the stopped data directory instead.
+Live import reports one `observation_ms` for the entire archive. A future-time error reports the clock and height before any archived block is applied. A later failure during state execution can leave a validated prefix in the destination. Use a fresh destination for a retry. Both commands accept archives up to 512 MiB. For larger histories, copy a stopped database from a trusted source.
 
 ## 10. Logs and monitoring
 
 ```bash
 journalctl -u hyphen-node --since '1 hour ago' --no-pager
 journalctl -u hyphen-node -p warning --no-pager      # warnings and worse
-journalctl -u hyphen-node -g 'No peers connected|ban expired|in sync' --no-pager
+journalctl -u hyphen-node -g 'Connected to|Disconnected from|Processed sync batch|ban expired' --no-pager
 ```
 
 `RUST_LOG=info` is the production level. Raise a single target while
@@ -333,8 +331,8 @@ What actually matters in the journal:
 | Line | Meaning |
 | --- | --- |
 | `Chain tip: height=…, hash=…, cum_diff=…` | per-block progress; `cum_diff` is the fork-choice weight |
-| `No peers connected, retrying Kademlia bootstrap...` | isolation; check firewall, boot node multiaddrs and that the boot node is up |
-| `Peer … banned for …` | three proven-fault strikes in ten minutes; see [../security/peer-policy.md](Security-Peer-Policy) |
+| `Disconnected from` | isolation; check firewall, boot node multiaddrs and that the boot node is up |
+| `Peer … banned for …` | The peer accumulated three verified faults in ten minutes. See [Peer policy](https://github.com/HyphenTeam/Hyphen/wiki/Security-Peer-Policy). |
 | `Peer … ban expired` | the hour elapsed, reconnects are allowed |
 | `Remote … at height …, local at … – in sync` | sync responses applied |
 
@@ -357,8 +355,8 @@ What actually matters in the journal:
 - No public authenticated RPC, no public pool edge, no rate limiting.
 - No metrics endpoint; `/healthz` reports liveness and `/api/info` is the only
   chain-state signal.
-- No live P2P branch intake: the reorg backend is implemented and tested, but
-  automatic fork-choice on live competing branches is not wired up.
+- Recovery after a public multi-host partition still needs verification. Local
+  P2P peers have adopted and replayed strictly heavier branches. [Fork results](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Verification)
 - No monetary value. Running this node is a research and testing activity.
 
 ---
@@ -367,7 +365,7 @@ What actually matters in the journal:
 
 # 在 Linux 上部署 Hyphen 节点
 
-这是单台 `systemd` 全节点运维手册。它覆盖 [incentivized-testnet.md](Operations-Incentivized-Testnet) 里的"本地 devnet"与"私有多节点"阶段；该文档列出的准入阻断项仍未关闭，因此本文任何步骤都不会让余额具备货币价值。
+本指南介绍如何使用 `systemd` 部署和维护全节点，适用于本地开发网和私有多节点网络。公开激励测试网的启动条件尚未满足，这些开发网上的余额不具备货币价值。[激励测试网启动条件](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Incentivized-Testnet)
 
 以下 `hyphen-node` 命令都在本仓库构建出的二进制上、在 Linux 上实际执行过（Ubuntu 24.04，Rust 1.97.1）。单元文件通过 `systemd-analyze verify`；`systemctl` 那几步需要在真实主机上执行。
 
@@ -623,7 +621,7 @@ sudo /opt/hyphen/bin/hyphen-node --network devnet \
   --export-history /var/backups/hyphen.chain
 sudo systemctl start hyphen-node
 
-# 不碰任何数据库，只验证
+# 在临时数据库中验证全部历史状态转移
 sudo /opt/hyphen/bin/hyphen-node --network devnet --verify-history /var/backups/hyphen.chain
 
 # 或用它重建一个全新数据目录
@@ -632,14 +630,14 @@ sudo /opt/hyphen/bin/hyphen-node --network devnet \
   --replay-history /var/backups/hyphen.chain
 ```
 
-`--verify-history` 与 `--replay-history` 拒绝超过 512 MiB 的归档；链长超过这个规模就直接搬停机后的数据目录。
+现场导入对整份归档使用同一 `observation_ms`。未来时间错误会在写入第一个归档区块之前报告观察时刻和高度。后续状态执行出错时，目标库可能已有通过验证的前缀，重试应使用新目标目录。两条命令的输入上限均为 512 MiB。更长历史可从可信来源复制停机后的数据库。
 
 ## 10. 日志与监控
 
 ```bash
 journalctl -u hyphen-node --since '1 hour ago' --no-pager
 journalctl -u hyphen-node -p warning --no-pager      # 警告及以上
-journalctl -u hyphen-node -g 'No peers connected|ban expired|in sync' --no-pager
+journalctl -u hyphen-node -g 'Connected to|Disconnected from|Processed sync batch|ban expired' --no-pager
 ```
 
 生产环境用 `RUST_LOG=info`。排障时只调高单个目标（`RUST_LOG=info,hyphen_network=debug`），不要把全局拉到 `debug`。
@@ -649,8 +647,8 @@ journalctl -u hyphen-node -g 'No peers connected|ban expired|in sync' --no-pager
 | 日志 | 含义 |
 | --- | --- |
 | `Chain tip: height=…, hash=…, cum_diff=…` | 逐块进展；`cum_diff` 是分叉选择权重 |
-| `No peers connected, retrying Kademlia bootstrap...` | 网络孤立；检查防火墙、boot node 的 multiaddr，以及对方是否在线 |
-| `Peer … banned for …` | 十分钟内三次可证过错；见 [../security/peer-policy.md](Security-Peer-Policy) |
+| `Disconnected from` | 网络孤立；检查防火墙、boot node 的 multiaddr，以及对方是否在线 |
+| `Peer … banned for …` | 该节点在十分钟内累计出现三次经核实的违规行为。详见[对等节点策略](https://github.com/HyphenTeam/Hyphen/wiki/Security-Peer-Policy)。 |
 | `Peer … ban expired` | 封禁一小时到期，允许重连 |
 | `Remote … at height …, local at … – in sync` | 同步响应已应用 |
 
@@ -672,5 +670,5 @@ journalctl -u hyphen-node -g 'No peers connected|ban expired|in sync' --no-pager
 
 - 没有公开的认证 RPC、没有公开矿池入口、没有限流。
 - 没有指标端点；`/healthz` 报告存活，`/api/info` 是唯一的链状态信号。
-- 没有实时 P2P 分支接入：reorg 后端已实现并有测试，但针对实时竞争分支的自动 fork-choice 尚未接线。
+- 本地 P2P 节点已验证接入累计工作量严格更高的竞争分支，公网多机分区恢复仍待验收。[分叉实测](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Verification)
 - 没有货币价值。运行这个节点属于研究与测试活动。

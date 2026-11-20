@@ -1,38 +1,41 @@
-### Hyphen
+### Hyphen protocol
 
-- [Home](Home)
-- [Whitepaper](Whitepaper)
+- [Protocol overview](https://github.com/HyphenTeam/Hyphen/wiki/Home)
+- [Whitepaper](https://github.com/HyphenTeam/Hyphen/wiki/Whitepaper)
+- [Repository and compatibility boundaries](https://github.com/HyphenTeam/Hyphen/wiki/Architecture-Repository-Boundaries)
+- [Mempool policy](https://github.com/HyphenTeam/Hyphen/wiki/Architecture-Mempool)
 
-### Architecture
+### Consensus and payments
 
-- [Repository Boundaries](Architecture-Repository-Boundaries)
-- [Mempool Policy](Architecture-Mempool)
+- [Consensus profiles](https://github.com/HyphenTeam/Hyphen/wiki/Consensus-Profiles)
+- [Standard devnet](https://github.com/HyphenTeam/Hyphen/wiki/Consensus-Devnet-V2)
+- [Neural proof of work](https://github.com/HyphenTeam/Hyphen/wiki/Consensus-Neural-Work)
+- [Historical devnet v1](https://github.com/HyphenTeam/Hyphen/wiki/Consensus-Devnet-V1)
+- [Witness inventory and fork weight](https://github.com/HyphenTeam/Hyphen/wiki/Witness-Inventory-Measurements)
+- [Conditional offline payments](https://github.com/HyphenTeam/Hyphen/wiki/Offline-Payments)
 
-### Consensus
+### Node operations
 
-- [Devnet v2](Consensus-Devnet-V2)
-- [Neural Work](Consensus-Neural-Work)
-- [Devnet v1 (historical)](Consensus-Devnet-V1)
-
-### Operations
-
-- [Deploy on Linux](Operations-Deploy-Linux)
-- [Small Host (4 vCPU / 2 GiB)](Operations-Small-Host)
-- [Mining Acceleration](Operations-Mining-Acceleration)
-- [Incentivized Testnet](Operations-Incentivized-Testnet)
-
-### Research
-
-- [Four Core Innovations](Research-Four-Core-Innovations)
-- [AetherCompute](Research-Aether-Compute)
-- [Useful-Work Augmented PoW](Research-Useful-Work-Augmented-PoW)
-- [Neural-Cryptography](Research-Neural-Cryptography)
-- [Non-Custodial Pool](Research-Non-Custodial-Pool)
-- [Private Fair Ordering](Research-Private-Visible-Fair-Ordering)
-- [H-WES](Research-H-WES-Theorem-And-Object-Model)
-- [H-SAC](Research-H-SAC-Leakage-Lower-Bound)
+- [Peer configuration and recovery](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Peer-Network) · [中文](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Peer-Network-CN)
+- [Linux deployment](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Deploy-Linux)
+- [Memory and storage requirements](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Small-Host)
+- [Mining acceleration](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Mining-Acceleration)
+- [Build and verification](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Verification)
+- [Incentivized testnet readiness](https://github.com/HyphenTeam/Hyphen/wiki/Operations-Incentivized-Testnet)
 
 ### Security
 
-- [Activation Gates](Security-Cryptographic-Activation-Gates)
-- [Peer Policy](Security-Peer-Policy)
+- [Wallet and consensus security review](https://github.com/HyphenTeam/Hyphen/wiki/Security-Asset-Review)
+- [Cryptographic requirements for activation](https://github.com/HyphenTeam/Hyphen/wiki/Security-Cryptographic-Activation-Gates)
+- [Peer policy](https://github.com/HyphenTeam/Hyphen/wiki/Security-Peer-Policy)
+
+### Research
+
+- [Protocol research proposals](https://github.com/HyphenTeam/Hyphen/wiki/Research-Four-Core-Innovations)
+- [AetherCompute settlement](https://github.com/HyphenTeam/Hyphen/wiki/Research-Aether-Compute)
+- [Useful work and proof of work](https://github.com/HyphenTeam/Hyphen/wiki/Research-Useful-Work-Augmented-PoW)
+- [Neural cryptography](https://github.com/HyphenTeam/Hyphen/wiki/Research-Neural-Cryptography)
+- [Non-custodial mining pools](https://github.com/HyphenTeam/Hyphen/wiki/Research-Non-Custodial-Pool)
+- [Fair ordering of private transactions](https://github.com/HyphenTeam/Hyphen/wiki/Research-Private-Visible-Fair-Ordering)
+- [Expirable authenticated objects (H-WES)](https://github.com/HyphenTeam/Hyphen/wiki/Research-H-WES-Theorem-and-Object-Model)
+- [Minimum disclosure for compliance (H-SAC)](https://github.com/HyphenTeam/Hyphen/wiki/Research-H-SAC-Leakage-Lower-Bound)

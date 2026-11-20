@@ -164,6 +164,10 @@ consistency, the real ring input or provenance path, policy credentials,
 real-world legitimacy, or auditor-only readability. V0 is targeted opening
 disclosure, not a complete audit key or optimal selective transparency.
 
+`test-vectors/h-sac-payment-v0.json` contains the serialized contract-devnet payment, its signed disclosure, and the block and tip at which its global index was checked. With Python packages `blake3` and `rbcl` installed, run `python scripts/test-h-sac-vector.py` to recompute the transaction hash, Pedersen opening, Schnorr equation and capability ID. The wallet regression test also decodes the transaction and checks its selected output. `hyphen-audit` reads a local node database to verify its current canonical position.
+
+Pass `--wallet-bin PATH_TO_HYPHEN_DISCLOSE` to issue a fresh proof with the independent wallet's public devnet fixture seed. The script checks the new scope and expiry, compares the output and opening against the archive, verifies the new Schnorr proof with libsodium and checks rejection with a different seed.
+
 ## 9. Why no new ZK crate is connected yet
 
 A proof-system choice fixes field, curve, setup, recursion, circuit-audit and
@@ -181,7 +185,7 @@ scalar field. Reducing a 256-bit digest into one signal is non-injective. A
 sound relation must constrain bit decomposition, BLAKE3 and Ristretto
 encoding/group equations, or prove binding to a versioned field-friendly
 relation. See
-[`cryptographic-activation-gates.md`](Security-Cryptographic-Activation-Gates).
+[Cryptographic requirements for activation](https://github.com/HyphenTeam/Hyphen/wiki/Security-Cryptographic-Activation-Gates).
 
 The repository has no H-SAC Circom source, R1CS, proving/verifying key, Rust
 verifier, cross-implementation vectors or external audit report. An "audited
@@ -402,6 +406,10 @@ nonce, commitment, one-time public key, amount, blinding, Schnorr proof.
 
 所以 v0 应称 targeted opening disclosure，不应称完整 audit key 或最优选择性透明。
 
+`test-vectors/h-sac-payment-v0.json` 保存合约开发网付款的交易字节、签名披露、核验全局索引时的区块和链顶。安装 Python 包 `blake3` 和 `rbcl` 后，运行 `python scripts/test-h-sac-vector.py` 可独立复算交易哈希、Pedersen opening、Schnorr 等式和能力标识。钱包回归测试还会解码交易并核对所选输出。`hyphen-audit` 通过本地节点数据库核验当前规范链位置。
+
+加上 `--wallet-bin PATH_TO_HYPHEN_DISCLOSE` 可用开发网公开测试种子让独立钱包重新签发披露。脚本校验新范围和有效期，对照归档核对输出和开封，用 libsodium 验证新的 Schnorr 证明，并检查另一种子被拒绝。
+
 ## 9. 为什么此时不接入一个新 ZK crate
 
 通用 proof system 的选择会固定 field、curve、trusted setup、proof recursion、
@@ -423,7 +431,7 @@ nonce, commitment, one-time public key, amount, blinding, Schnorr proof.
 256-bit digest 直接取模为一个 signal 不是单射，无法证明原始 digest 相等。必须
 约束完整 bit decomposition、BLAKE3 和 Ristretto 编码/群等式，或引入一个与现有
 commitment 有严格 binding proof 的版本化 field-friendly relation。详细门槛见
-[`cryptographic-activation-gates.md`](Security-Cryptographic-Activation-Gates)。
+[密码学机制的启用条件](https://github.com/HyphenTeam/Hyphen/wiki/Security-Cryptographic-Activation-Gates)。
 
 仓库当前没有 H-SAC Circom 源、R1CS、proving/verifying key、Rust verifier 或正负向
 跨实现向量，也没有外部审计报告。因此“经过审计的 H-SAC ZK 电路”这一项当前明确
